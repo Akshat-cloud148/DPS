@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>Akshat Classes — MCQ Tests</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax renders LaTeX in questions, choices, and explanations. -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+    startup: { typeset: false }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    color-scheme: dark;
+    --page: #090d16;
+    --surface: #111827;
+    --raised: #182235;
+    --line: #29364b;
+    --text: #e5eaf3;
+    --muted: #a4b0c2;
+    --blue: #60a5fa;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, sans-serif;
+    background: var(--page) !important;
+    color: var(--text) !important;
+  }
+
+  header, .bg-white { background: var(--surface) !important; }
+  [class~="bg-gray-50"], [class~="bg-gray-100"],
+  [class~="bg-blue-50"], [class~="bg-blue-100"],
+  [class~="bg-green-50"], [class~="bg-green-100"],
+  [class~="bg-red-50"], [class~="bg-red-100"] {
+    background: var(--raised) !important;
+  }
+  [class~="text-gray-900"], [class~="text-gray-800"],
+  [class~="text-gray-700"], [class~="text-gray-600"],
+  [class~="text-gray-500"], [class~="text-blue-800"],
+  [class~="text-blue-900"] { color: var(--text) !important; }
+  [class~="border-gray-100"], [class~="border-gray-200"],
+  [class~="border-blue-100"], [class~="divide-gray-100"] {
+    border-color: var(--line) !important;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 3px solid #93c5fd !important;
+    outline-offset: 3px;
+  }
+
+  .choice.selected {
+    background: #1e3a5f !important;
+    border-color: var(--blue) !important;
+  }
+
+  .timer-warning { color: #fca5a5 !important; }
+
+  .sticky-note {
+    display: inline-block;
+    max-width: 100%;
+    padding: .85rem 1.1rem;
+    transform: rotate(-1deg);
+    border-left: 5px solid #d7b94d;
+    border-radius: .25rem .65rem .45rem .25rem;
+    background: #f5dc74;
+    color: #292514;
+    box-shadow: 0 7px 18px rgb(0 0 0 / 28%);
+  }
+  .student-dialog::backdrop { background: rgb(0 0 0 / 78%); backdrop-filter: blur(4px); }
+
+  .attempt-watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+    align-content: space-around;
+    justify-items: center;
+  }
+  body.is-testing .attempt-watermark { display: grid; }
+  .attempt-watermark span {
+    transform: rotate(-24deg);
+    color: rgb(180 200 230 / 9%);
+    font-size: clamp(1.2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: .14em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  #timer-box { text-align: right; line-height: 1.25; }
+  #question-clock-label { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); }
+  #overall-clock-label { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); }
+
+  /* Let long equations scroll within the screen instead of being clipped. */
+  .math-content { min-width: 0; overflow-wrap: anywhere; }
+  .math-content .mjx-container { color: var(--text); max-width: 100%; }
+  .math-content .mjx-container[display="true"] {
+    max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    padding: .2rem 0 .4rem; scrollbar-width: thin;
+  }
+
+  @media (max-width: 480px) {
+    #test-view button { min-height: 44px; }
+  }
+</style>
+</head>
+
+<body class="antialiased">
+<div class="attempt-watermark" aria-hidden="true">
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+</div>
+<header class="sticky top-0 z-10 border-b border-gray-200">
+  <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-extrabold text-blue-400">Akshat Classes</h1>
+    <div id="timer-box" class="hidden flex-wrap justify-end gap-x-5 gap-y-1 rounded-2xl border border-gray-200 px-4 py-2 font-bold">
+      <span><span id="overall-clock-label">Quiz time left</span><span id="overall-timer">00:00</span></span>
+      <span><span id="question-clock-label">Current question time</span><span id="timer">00:25</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-7 sm:py-10">
+  <section id="home-view">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 text-center">
+      <p class="text-blue-400 text-sm font-bold uppercase tracking-widest">Practice and learn</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold">Welcome to Akshat Classes</h2>
+      <div class="sticky-note mx-auto mt-5 text-left">
+        <p class="text-xs font-extrabold uppercase tracking-wider">Student ID note</p>
+        <p id="student-welcome" class="mt-1 font-semibold">Enter the student's name to begin.</p>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <button id="home-start-quiz" type="button" class="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white shadow-lg hover:bg-blue-500">Take a quiz</button>
+        <a href="direct-quizzes.html" class="text-sm text-blue-400 underline">Open direct quiz list</a>
+      </div>
+    </div>
+
+    <div id="subject-section" class="mt-8">
+      <h2 class="text-2xl font-bold">Choose a subject</h2>
+      <div id="subjects" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+    </div>
+    <div id="topic-section" class="mt-8 hidden">
+      <div class="flex items-center justify-between gap-3">
+        <div><button id="back-subjects" class="mb-2 text-sm text-blue-400 underline">← All subjects</button>
+        <h2 id="subject-heading" class="text-2xl font-bold"></h2></div>
+        <span id="topic-count" class="text-sm text-gray-500"></span>
+      </div>
+      <div id="topics" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+    </div>
+
+
+    <section class="mt-10 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-xl font-bold">Results history</h2>
+        <button id="clear-results" class="text-sm text-blue-400 underline">Clear results</button>
+      </div>
+      <div id="results" class="mt-4"></div>
+      <p class="mt-4 text-xs text-gray-500">
+        Results are saved only in this browser on this device.
+      </p>
+    </section>
+  </section>
+
+  <section id="test-view" class="hidden">
+    <div class="mb-5 flex items-center justify-between">
+      <button id="back-home" class="text-blue-400 underline">Back to home</button>
+      <span id="topic-title" class="font-bold"></span>
+    </div>
+
+    <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-8">
+      <div class="flex justify-between text-sm text-gray-500">
+        <span id="question-count"></span>
+        <span id="answered-count"></span>
+      </div>
+      <div class="mt-3 h-2 overflow-hidden rounded-full bg-gray-200">
+        <div id="progress" class="h-full bg-blue-500 transition-all"></div>
+      </div>
+
+      <nav id="question-nav" class="my-5 flex flex-wrap gap-2" aria-label="Choose question"></nav>
+
+      <p id="question-text" class="mb-5 text-lg font-bold leading-relaxed"></p>
+      <p id="question-time-hint" class="mb-4 rounded-lg bg-gray-100 p-3 text-sm text-gray-500" aria-live="polite"></p>
+      <div id="choices" class="grid gap-3"></div>
+
+      <div class="mt-7 flex justify-between gap-3 border-t border-gray-200 pt-5">
+        <button id="previous" class="rounded-xl bg-gray-100 px-5 py-3">Previous</button>
+        <div class="flex gap-3">
+          <button id="next" class="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">Next</button>
+          <button id="submit" class="hidden rounded-xl bg-green-700 px-5 py-3 font-bold text-white">Submit test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="review-view" class="hidden">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6">
+      <p class="text-sm font-bold uppercase tracking-widest text-blue-400">Test complete</p>
+      <h2 id="review-title" class="mt-2 text-3xl font-extrabold"></h2>
+      <p id="score" class="mt-3 text-xl font-bold"></p>
+      <p id="pass-status" class="mt-4 inline-block rounded-xl px-4 py-3 font-extrabold" role="status"></p>
+      <div id="result-stats" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+      <p id="answer-key-status" class="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm"></p>
+      <button id="host-unlock-review" class="mt-3 rounded-xl border border-blue-400 px-4 py-2 text-sm font-bold text-blue-300">Host: unlock answer key with PIN</button>
+      <div id="review-questions" class="mt-6 grid gap-4"></div>
+      <button id="return-home" class="mt-6 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">
+        Return to home
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="start-dialog" class="w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white backdrop:bg-black/70">
+  <h2 id="dialog-title" class="text-2xl font-extrabold"></h2>
+  <p id="dialog-info" class="mt-3 text-gray-500"></p>
+  <p class="mt-4 rounded-xl bg-gray-100 p-3 text-sm text-gray-500">
+You can submit any time; there is no required completion time or all-question rule. The answer key is revealed after you score more than 50% and spend at least 25 seconds on every question. Correct: +4 marks · Wrong: −1 mark.
+  </p>
+  <div class="mt-6 flex justify-end gap-3">
+    <button id="cancel-start" class="rounded-xl bg-gray-100 px-4 py-3">Cancel</button>
+    <button id="start-test" class="rounded-xl bg-blue-600 px-4 py-3 font-bold text-white">Start Test</button>
+  </div>
+</dialog>
+
+<dialog id="student-dialog" class="student-dialog w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white">
+  <div class="sticky-note mb-5 rotate-0">
+    <p class="text-xs font-extrabold uppercase tracking-wider">Akshat Classes · Student ID</p>
+    <p class="mt-1 text-sm">Add your name once. Your name and ID will be remembered in this browser.</p>
+  </div>
+  <h2 class="text-2xl font-extrabold">Create your student ID</h2>
+  <form id="student-form" class="mt-5">
+    <label for="student-name-input" class="mb-2 block font-semibold">Student name</label>
+    <input id="student-name-input" name="studentName" type="text" required maxlength="60" autocomplete="name"
+      class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-white"
+      placeholder="Enter your name">
+    <button type="submit" class="mt-5 w-full rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">Save name and continue</button>
+  </form>
+</dialog>
+
+<dialog id="delete-history-dialog" class="student-dialog w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white" aria-labelledby="delete-history-title">
+  <div class="sticky-note mb-5 rotate-0">
+    <p class="text-xs font-extrabold uppercase tracking-wider">Host control</p>
+    <p class="mt-1 text-sm">Warning: Only the hoster can delete the result history.</p>
+  </div>
+  <h2 id="delete-history-title" class="text-2xl font-extrabold">Confirm history deletion</h2>
+  <p class="mt-2 text-sm text-gray-500">Enter the host password to permanently clear saved results in this browser.</p>
+  <form id="delete-history-form" class="mt-5">
+    <label for="host-password" class="mb-2 block font-semibold">Host password</label>
+    <input id="host-password" type="password" required autocomplete="current-password"
+      class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-white"
+      placeholder="Enter password">
+    <p id="password-error" class="mt-2 hidden text-sm text-red-300" role="alert">Incorrect password. Only the hoster can delete the result history.</p>
+    <div class="mt-5 flex justify-end gap-3">
+      <button id="cancel-delete-history" type="button" class="rounded-xl bg-gray-100 px-4 py-3">Cancel</button>
+      <button type="submit" class="rounded-xl bg-red-700 px-4 py-3 font-bold text-white">Delete history</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="host-pin-dialog" class="student-dialog w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white" aria-labelledby="host-pin-title">
+  <div class="sticky-note mb-5 rotate-0">
+    <p class="text-xs font-extrabold uppercase tracking-wider">Host access</p>
+    <p class="mt-1 text-sm">Enter your host PIN to view this topic's answers.</p>
+  </div>
+  <h2 id="host-pin-title" class="text-2xl font-extrabold">Host answer key</h2>
+  <form id="host-pin-form" class="mt-5">
+    <label for="host-answer-pin" class="mb-2 block font-semibold">PIN</label>
+    <input id="host-answer-pin" type="password" inputmode="numeric" maxlength="12" required autocomplete="off"
+      class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-white" placeholder="Enter host PIN">
+    <p id="host-pin-error" class="mt-2 hidden text-sm text-red-300" role="alert">Incorrect PIN.</p>
+    <div class="mt-5 flex justify-end gap-3">
+      <button id="cancel-host-pin" type="button" class="rounded-xl bg-gray-100 px-4 py-3">Cancel</button>
+      <button type="submit" class="rounded-xl bg-blue-600 px-4 py-3 font-bold text-white">View answers</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="host-answer-dialog" class="host-answer-dialog w-[min(96vw,760px)] max-h-[88vh] overflow-y-auto rounded-2xl border border-gray-200 bg-white p-5 text-white sm:p-7" aria-labelledby="host-answer-title">
+  <div class="sticky top-0 z-10 -mx-5 -mt-5 mb-5 flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-5 py-4 sm:-mx-7 sm:-mt-7 sm:px-7">
+    <div><p class="text-xs font-bold uppercase tracking-wider text-blue-400">Host answer key</p><h2 id="host-answer-title" class="mt-1 text-xl font-extrabold"></h2></div>
+    <button id="close-host-answer" type="button" class="rounded-lg bg-gray-100 px-4 py-2" aria-label="Close answer key">Close</button>
+  </div>
+  <div id="host-answer-list" class="grid gap-3"></div>
+</dialog>
+
+<script>
+const quizData = {
+  topics: [
+  
+
+
+  ]
+};
+
+const STORAGE_KEY = "akshatClassesResultsV1";
+const STUDENT_KEY = "akshatClassesStudentNameV1";
+const SUBJECTS = [
+  { id: "physics", title: "Physics", icon: "⚛", description: "Motion, electricity, magnetism and more" },
+  { id: "chemistry", title: "Chemistry", icon: "⚗", description: "Explore reactions, elements and compounds" },
+  { id: "biology", title: "Biology", icon: "🧬", description: "Study life, cells and living systems" },
+  { id: "maths", title: "Maths", icon: "∑", description: "Practise numbers, algebra and geometry" },
+  { id: "social studies", title: "Social Studies", icon: "📖", description: "Practise History & civics, geography, environment and economics " }
+];
+const homeView = document.getElementById("home-view");
+const testView = document.getElementById("test-view");
+const reviewView = document.getElementById("review-view");
+const startDialog = document.getElementById("start-dialog");
+
+let activeTopic = null;
+let selectedTopic = null;
+let currentSubject = null;
+let studentName = "Student";
+let studentId = "";
+let answers = [];
+let currentQuestion = 0;
+let secondsLeft = 0;
+let timerId = null;
+let totalTimerId = null;
+let deadline = 0;
+let quizStartedAt = 0;
+let totalDeadline = 0;
+let totalSecondsLeft = 0;
+let submissionNote = "";
+let submitted = false;
+const REVIEW_UNLOCK_SECONDS = 25;
+const MARKS_PER_CORRECT = 4;
+const WRONG_MARKS = 1; // One quarter of a 4-mark question.
+const HOST_DELETE_PASSWORD = "alksjdhf";
+const HOST_ANSWER_PIN = "1408";
+let questionSeconds = [];
+let questionReady = [];
+let activeQuestionOrder = [];
+let activeOptionOrders = [];
+let pendingHostTopic = null;
+let questionStartedAt = 0;
+let questionTimeAtStart = 0;
+
+function readResults() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+// Fisher-Yates shuffle, with a retry if this topic's last saved sequence repeats.
+function makeQuestionOrder(topic) {
+  const previous = readResults().slice().reverse().find(result =>
+    result.topicId === topic.id && Array.isArray(result.questionOrder)
+  )?.questionOrder;
+
+  const shuffle = () => {
+    const order = topic.questions.map((_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  };
+
+  let order = shuffle();
+  if (previous && previous.length === order.length && order.length > 1) {
+    let attempts = 0;
+    while (order.every((index, position) => index === previous[position]) && attempts < 20) {
+      order = shuffle();
+      attempts++;
+    }
+    // Guarantee a different sequence, even in the extremely unlikely repeated-shuffle case.
+    if (order.every((index, position) => index === previous[position])) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+  }
+  return order;
+}
+
+// Shuffle answer choices too, while making a repeat of the prior order extremely unlikely.
+function makeOptionOrder(count, previous) {
+  const shuffle = () => {
+    const order = Array.from({ length: count }, (_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  };
+  let order = shuffle();
+  if (Array.isArray(previous) && previous.length === count && count > 1 &&
+      order.every((value, index) => value === previous[index])) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  return order;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+// Typeset only inserted quiz content; content remains text-based, avoiding HTML injection.
+function typesetMath(root) {
+  if (!root || !window.MathJax) return;
+  const ready = window.MathJax.startup && window.MathJax.startup.promise;
+  Promise.resolve(ready).then(() => {
+    if (window.MathJax.typesetPromise) return window.MathJax.typesetPromise([root]);
+  }).catch(error => console.warn('Math rendering failed; showing the original notation.', error));
+}
+
+function clearMathTypesetting(root) {
+  if (root && window.MathJax && window.MathJax.typesetClear) {
+    window.MathJax.typesetClear([root]);
+  }
+}
+
+function showView(name) {
+  homeView.classList.toggle("hidden", name !== "home");
+  testView.classList.toggle("hidden", name !== "test");
+  reviewView.classList.toggle("hidden", name !== "review");
+  document.body.classList.toggle("is-testing", name === "test");
+}
+
+function initializeStudent() {
+  let savedProfile = null;
+  try {
+    const saved = localStorage.getItem(STUDENT_KEY);
+    if (saved) {
+      try { savedProfile = JSON.parse(saved); }
+      catch { savedProfile = { name: saved }; } // Migrate a previously saved plain-text name.
+    }
+  } catch { /* Continue with an in-memory profile if storage is unavailable. */ }
+
+  if (savedProfile && typeof savedProfile.name === "string" && savedProfile.name.trim()) {
+    setStudentProfile(savedProfile.name.trim(), savedProfile.id);
+    return;
+  }
+
+  const dialog = document.getElementById("student-dialog");
+  dialog.showModal();
+  requestAnimationFrame(() => document.getElementById("student-name-input").focus());
+}
+
+function setStudentProfile(name, existingId = "") {
+  studentName = name.trim().slice(0, 60);
+  studentId = typeof existingId === "string" && existingId
+    ? existingId
+    : `AC-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+
+  try { localStorage.setItem(STUDENT_KEY, JSON.stringify({ name: studentName, id: studentId })); }
+  catch { /* Profile remains available for this page session if storage is blocked. */ }
+
+  document.getElementById("student-welcome").textContent = `${studentName} · ID: ${studentId}`;
+}
+
+function renderSubjects() {
+  const container = document.getElementById("subjects");
+  container.replaceChildren();
+  SUBJECTS.forEach(subject => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "rounded-2xl border border-gray-200 bg-white p-5 text-left transition hover:border-blue-400";
+    const count = (quizData.topics || []).filter(topic => (topic.subject || "physics") === subject.id).length;
+    card.innerHTML = `<span class="text-3xl" aria-hidden="true">${subject.icon}</span><strong class="mt-3 block text-xl">${subject.title}</strong><span class="mt-1 block text-sm text-gray-500">${subject.description}</span><span class="mt-3 block text-xs text-blue-400">${count ? `${count} available ${count === 1 ? "quiz" : "quizzes"}` : "Chapters coming soon"}</span>`;
+    card.addEventListener("click", () => openSubject(subject.id));
+    container.appendChild(card);
+  });
+}
+
+function openSubject(subjectId) {
+  currentSubject = subjectId;
+  const subject = SUBJECTS.find(item => item.id === subjectId);
+  if (!subject) return;
+  document.getElementById("subject-heading").textContent = subject.title;
+  document.getElementById("subject-section").classList.add("hidden");
+  document.getElementById("topic-section").classList.remove("hidden");
+  renderTopics();
+  history.pushState({ screen: "subject", subjectId }, "", `#subject-${subjectId}`);
+}
+
+function resetSubjectSelection() {
+  currentSubject = null;
+  document.getElementById("topic-section").classList.add("hidden");
+  document.getElementById("subject-section").classList.remove("hidden");
+}
+
+function renderTopics() {
+  const container = document.getElementById("topics");
+  const validTopics = (quizData.topics || []).filter(topic =>
+    topic && typeof topic.id === "string" &&
+    typeof topic.title === "string" &&
+    Number.isFinite(topic.minutes) && topic.minutes > 0 &&
+    Array.isArray(topic.questions) && topic.questions.length > 0 &&
+    topic.questions.every(question =>
+      question && typeof question.text === "string" &&
+      question.text.trim() &&
+      Array.isArray(question.choices) && question.choices.length >= 2 &&
+      question.choices.every(choice => typeof choice === "string") &&
+      Number.isInteger(question.answer) &&
+      question.answer >= 0 && question.answer < question.choices.length &&
+      typeof question.explanation === "string"
+    )
+  ).filter(topic => (topic.subject || "physics") === currentSubject);
+
+  document.getElementById("topic-count").textContent =
+    `${validTopics.length} ${validTopics.length === 1 ? "topic" : "topics"}`;
+
+  if (!validTopics.length) {
+    container.textContent = "No quizzes are available for this subject yet. Please check back later.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  for (const topic of validTopics) {
+    const card = document.createElement("article");
+    card.className = "rounded-2xl border border-gray-200 bg-white p-5";
+
+    const title = document.createElement("h3");
+    title.className = "text-xl font-bold";
+    title.textContent = topic.title;
+
+    const info = document.createElement("p");
+    info.className = "mt-2 text-sm text-gray-500";
+    info.textContent = `${topic.questions.length} questions · ${topic.minutes} minutes · New order every attempt`;
+
+    const button = document.createElement("button");
+    button.className = "mt-5 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white";
+    button.textContent = "Start";
+    button.addEventListener("click", () => {
+      selectedTopic = topic;
+      document.getElementById("dialog-title").textContent = topic.title;
+      document.getElementById("dialog-info").textContent =
+        `${topic.questions.length} questions · ${topic.minutes} minutes total · Submit early whenever you are ready`;
+      startDialog.showModal();
+    });
+
+    const hostButton = document.createElement("button");
+    hostButton.type = "button";
+    hostButton.className = "h-12 w-12 rounded-full border border-gray-200 bg-gray-100 text-xl font-extrabold";
+    hostButton.textContent = "⋮";
+    hostButton.setAttribute("aria-label", `Host answer key for ${topic.title}`);
+    hostButton.title = "Host answer key";
+    hostButton.addEventListener("click", () => openHostPin(topic));
+
+    const actions = document.createElement("div");
+    actions.className = "mt-5 flex items-center gap-2";
+    button.classList.remove("mt-5");
+    actions.append(button, hostButton);
+
+    card.append(title, info, actions);
+    container.appendChild(card);
+  }
+}
+
+function openHostPin(topic) {
+  pendingHostTopic = topic;
+  document.getElementById("host-answer-pin").value = "";
+  document.getElementById("host-pin-error").classList.add("hidden");
+  document.getElementById("host-pin-dialog").showModal();
+  requestAnimationFrame(() => document.getElementById("host-answer-pin").focus());
+}
+
+function renderHostAnswerKey(topic) {
+  const dialog = document.getElementById("host-answer-dialog");
+  const list = document.getElementById("host-answer-list");
+  clearMathTypesetting(list);
+  document.getElementById("host-answer-title").textContent = topic.title;
+  list.replaceChildren();
+
+  topic.questions.forEach((question, index) => {
+    const item = document.createElement("article");
+    item.className = "rounded-xl border border-gray-200 bg-gray-50 p-4";
+
+    const prompt = document.createElement("h3");
+    prompt.className = "math-content font-bold";
+    prompt.textContent = `${index + 1}. ${question.text}`;
+
+    const answer = document.createElement("p");
+    answer.className = "math-content mt-3 font-semibold text-green-300";
+    answer.textContent = `Correct answer: ${String.fromCharCode(65 + question.answer)}. ${question.choices[question.answer]}`;
+
+    const explanation = document.createElement("p");
+    explanation.className = "math-content mt-2 text-sm text-gray-500";
+    explanation.textContent = `Explanation: ${question.explanation}`;
+
+    item.append(prompt, answer, explanation);
+    list.appendChild(item);
+  });
+
+  dialog.showModal();
+  typesetMath(list);
+}
+
+function renderResults() {
+  const container = document.getElementById("results");
+  const results = readResults().slice().reverse();
+
+  if (!results.length) {
+    container.textContent = "No submitted tests yet.";
+    container.className = "mt-4 text-gray-500";
+    return;
+  }
+
+  container.className = "mt-4 divide-y divide-gray-100";
+  container.replaceChildren();
+
+  for (const result of results) {
+    const row = document.createElement("div");
+    row.className = "flex flex-wrap items-center justify-between gap-2 py-4";
+
+    const topic = document.createElement("strong");
+    topic.textContent = result.topic || "Quiz";
+
+    const score = document.createElement("span");
+    const totalMarks = Number.isFinite(result.totalMarks) ? result.totalMarks : result.total * MARKS_PER_CORRECT;
+    const resultMarks = Number.isFinite(result.marks) ? result.marks : result.score * MARKS_PER_CORRECT;
+    score.textContent = `${resultMarks} / ${totalMarks} marks`;
+
+    const status = document.createElement("span");
+    const passed = typeof result.passed === "boolean"
+      ? result.passed
+      : (resultMarks / totalMarks) * 100 >= 70;
+    status.className = passed
+      ? "rounded-lg bg-green-900 px-3 py-1 text-sm font-bold text-green-200"
+      : "rounded-lg bg-amber-900 px-3 py-1 text-sm font-bold text-amber-200";
+    status.textContent = passed ? "Passed" : "Needs more efforts";
+
+    const date = document.createElement("time");
+    const parsedDate = new Date(result.date);
+    date.className = "text-sm text-gray-500";
+    date.textContent = Number.isNaN(parsedDate.getTime())
+      ? "Date unavailable"
+      : parsedDate.toLocaleString();
+
+    const duration = document.createElement("span");
+    duration.className = "text-sm text-gray-400";
+    const elapsed = Number(result.elapsedSeconds);
+    duration.textContent = `Time taken: ${Number.isFinite(elapsed) && elapsed >= 0 ? formatTime(Math.floor(elapsed)) : "Not recorded"}`;
+
+    row.append(topic, score, status, duration, date);
+    container.appendChild(row);
+  }
+}
+
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function startTest() {
+  if (!selectedTopic) return;
+
+  const sourceTopic = selectedTopic;
+  activeQuestionOrder = makeQuestionOrder(sourceTopic);
+  const previousAttempt = readResults().slice().reverse().find(result => result.topicId === sourceTopic.id);
+  activeOptionOrders = sourceTopic.questions.map((question, index) =>
+    makeOptionOrder(question.choices.length, previousAttempt?.optionOrders?.[index]));
+  activeTopic = {
+    ...sourceTopic,
+    questions: activeQuestionOrder.map(originalIndex => {
+      const question = sourceTopic.questions[originalIndex];
+      const optionOrder = activeOptionOrders[originalIndex];
+      return {
+        ...question,
+        choices: optionOrder.map(index => question.choices[index]),
+        answer: optionOrder.indexOf(question.answer)
+      };
+    })
+  };
+  selectedTopic = null;
+  answers = Array(activeTopic.questions.length).fill(null);
+  questionSeconds = Array(activeTopic.questions.length).fill(0);
+  questionReady = Array(activeTopic.questions.length).fill(false);
+  currentQuestion = 0;
+  secondsLeft = REVIEW_UNLOCK_SECONDS;
+  submitted = false;
+  quizStartedAt = Date.now();
+  totalSecondsLeft = Math.ceil(sourceTopic.minutes * 60);
+  totalDeadline = quizStartedAt + totalSecondsLeft * 1000;
+
+  startDialog.close();
+  showView("test");
+  history.pushState({ screen: "test" }, "", "#test");
+  renderQuestion();
+  updateTotalTimer();
+  clearInterval(totalTimerId);
+  totalTimerId = setInterval(() => {
+    totalSecondsLeft = Math.max(0, Math.ceil((totalDeadline - Date.now()) / 1000));
+    updateTotalTimer();
+    if (totalSecondsLeft <= 0) submitTest(true, "The quiz time limit has ended. Your test was submitted automatically.");
+  }, 250);
+  startQuestionClock();
+}
+
+function updateTotalTimer() {
+  document.getElementById("overall-timer").textContent = formatTime(totalSecondsLeft);
+  document.getElementById("overall-clock-label").textContent = "Quiz time left";
+  document.getElementById("overall-timer").classList.toggle("timer-warning", totalSecondsLeft <= 60);
+}
+
+function startQuestionClock() {
+  clearInterval(timerId);
+  timerId = null;
+  if (!activeTopic || questionReady[currentQuestion]) {
+    secondsLeft = 0;
+    updateTimer();
+    return;
+  }
+  questionTimeAtStart = questionSeconds[currentQuestion];
+  questionStartedAt = Date.now();
+  secondsLeft = Math.max(0, Math.ceil(REVIEW_UNLOCK_SECONDS - questionTimeAtStart));
+  deadline = Date.now() + secondsLeft * 1000;
+  updateTimer();
+
+  timerId = setInterval(() => {
+    questionSeconds[currentQuestion] = Math.min(
+      REVIEW_UNLOCK_SECONDS,
+      questionTimeAtStart + (Date.now() - questionStartedAt) / 1000
+    );
+    secondsLeft = Math.max(0, Math.ceil(REVIEW_UNLOCK_SECONDS - questionSeconds[currentQuestion]));
+    updateTimer();
+    if (secondsLeft <= 0) finishQuestionReviewTime();
+  }, 250);
+}
+
+function pauseQuestionClock() {
+  if (timerId !== null) {
+    if (activeTopic && !questionReady[currentQuestion]) {
+      questionSeconds[currentQuestion] = Math.min(
+        REVIEW_UNLOCK_SECONDS,
+        questionTimeAtStart + (Date.now() - questionStartedAt) / 1000
+      );
+      secondsLeft = Math.max(0, Math.ceil(REVIEW_UNLOCK_SECONDS - questionSeconds[currentQuestion]));
+      if (secondsLeft === 0) questionReady[currentQuestion] = true;
+    }
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function goToQuestion(index) {
+  if (!activeTopic || index < 0 || index >= activeTopic.questions.length) return;
+  pauseQuestionClock();
+  currentQuestion = index;
+  renderQuestion();
+  startQuestionClock();
+}
+
+function finishQuestionReviewTime() {
+  if (!activeTopic || submitted || questionReady[currentQuestion]) return;
+  clearInterval(timerId);
+  timerId = null;
+  secondsLeft = 0;
+  questionSeconds[currentQuestion] = REVIEW_UNLOCK_SECONDS;
+  questionReady[currentQuestion] = true;
+  updateTimer();
+  renderQuestion();
+}
+
+function updateTimer() {
+  const box = document.getElementById("timer-box");
+  box.classList.remove("hidden");
+  const timer = document.getElementById("timer");
+  timer.textContent = questionReady[currentQuestion] ? "25 sec met" : formatTime(secondsLeft);
+  document.getElementById("question-clock-label").textContent = questionReady[currentQuestion]
+    ? `Question ${currentQuestion + 1} · review time met`
+    : `Question ${currentQuestion + 1} · answer key eligibility`;
+  box.classList.toggle("timer-warning", !questionReady[currentQuestion] && secondsLeft <= 5);
+}
+
+function renderQuestion() {
+  if (!activeTopic) return;
+
+  clearMathTypesetting(testView);
+
+  const question = activeTopic.questions[currentQuestion];
+  const answered = answers.filter(answer => answer !== null).length;
+
+  document.getElementById("topic-title").textContent = activeTopic.title;
+  document.getElementById("question-count").textContent =
+    `Question ${currentQuestion + 1} of ${activeTopic.questions.length}`;
+  document.getElementById("answered-count").textContent =
+    `${answered} answered`;
+  document.getElementById("progress").style.width =
+    `${(answered / answers.length) * 100}%`;
+  document.getElementById("question-text").textContent = question.text;
+  document.getElementById("question-text").classList.add("math-content");
+  document.getElementById("question-time-hint").textContent = questionReady[currentQuestion]
+    ? "You can answer and submit at any time. This question has met the 25-second answer-review condition."
+    : `You can answer and submit at any time. Spend ${Math.ceil(REVIEW_UNLOCK_SECONDS - questionSeconds[currentQuestion])} more seconds on this question to meet the answer-review condition.`;
+
+  const nav = document.getElementById("question-nav");
+  nav.replaceChildren();
+
+  answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(index + 1);
+    button.setAttribute("aria-label",
+      `Question ${index + 1}${answer !== null ? ", answered" : ", unanswered"}`);
+    button.className = "h-10 w-10 rounded-lg border border-gray-200 " +
+      (index === currentQuestion ? "ring-2 ring-blue-500 " : "") +
+      (answer !== null ? "bg-blue-900" : questionReady[index] ? "bg-green-900" : "bg-gray-100");
+    button.title = answer !== null ? "Answered" : questionReady[index] ? "25-second review condition met" : "Time on this question counts toward answer review";
+    button.addEventListener("click", () => {
+      goToQuestion(index);
+    });
+    nav.appendChild(button);
+  });
+
+  const choices = document.getElementById("choices");
+  choices.replaceChildren();
+
+  question.choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice math-content w-full rounded-xl border border-gray-200 p-4 text-left";
+    button.setAttribute("aria-pressed", String(answers[currentQuestion] === index));
+    button.classList.toggle("selected", answers[currentQuestion] === index);
+    button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+    button.addEventListener("click", () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+    choices.appendChild(button);
+  });
+  typesetMath(document.getElementById("test-view"));
+
+  document.getElementById("previous").disabled = currentQuestion === 0;
+  document.getElementById("next").classList.toggle(
+    "hidden", currentQuestion === activeTopic.questions.length - 1
+  );
+  document.getElementById("submit").classList.remove("hidden");
+}
+
+function goPrevious() {
+  if (currentQuestion > 0) {
+    goToQuestion(currentQuestion - 1);
+  }
+}
+
+function goNext() {
+  if (currentQuestion < activeTopic.questions.length - 1) {
+    goToQuestion(currentQuestion + 1);
+  }
+}
+
+function submitTest(automatic = false, reason = "") {
+  if (!activeTopic || submitted) return;
+
+  const missing = answers.filter(answer => answer === null).length;
+  const message = missing
+    ? `You have attempted ${answers.length - missing} of ${answers.length} questions. Submit now with ${missing} unanswered?`
+    : "Submit this test now? You cannot change your answers afterward.";
+
+  if (!automatic && !confirm(message)) return;
+  submissionNote = automatic ? reason : "";
+
+  pauseQuestionClock();
+  submitted = true;
+  clearInterval(timerId);
+  clearInterval(totalTimerId);
+  totalTimerId = null;
+  document.getElementById("timer-box").classList.add("hidden");
+
+  const correct = answers.reduce((count, answer, index) =>
+    count + (answer !== null && answer === activeTopic.questions[index].answer ? 1 : 0), 0);
+  const incorrect = answers.reduce((count, answer, index) =>
+    count + (answer !== null && answer !== activeTopic.questions[index].answer ? 1 : 0), 0);
+  const unanswered = answers.filter(answer => answer === null).length;
+  const totalMarks = activeTopic.questions.length * MARKS_PER_CORRECT;
+  const marks = correct * MARKS_PER_CORRECT - incorrect * WRONG_MARKS;
+  const percentage = (marks / totalMarks) * 100;
+  const passed = percentage >= 70;
+  const answerReviewUnlocked = percentage > 50 && questionReady.every(ready => ready);
+
+  const result = {
+    topicId: activeTopic.id,
+    topic: activeTopic.title,
+    studentId,
+    studentName,
+    score: marks,
+    marks,
+    totalMarks,
+    total: activeTopic.questions.length,
+    correct,
+    incorrect,
+    unanswered,
+    percentage,
+    passed,
+    answerReviewUnlocked,
+    questionSeconds: questionSeconds.map(seconds => Math.min(REVIEW_UNLOCK_SECONDS, seconds)),
+    questionOrder: activeQuestionOrder.slice(),
+    optionOrders: activeOptionOrders.map(order => order.slice()),
+    elapsedSeconds: Math.max(0, Math.floor((Date.now() - quizStartedAt) / 1000)),
+    submissionReason: submissionNote,
+    date: new Date().toISOString()
+  };
+
+  try {
+    const saved = readResults();
+    saved.push(result);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  } catch {
+    alert("The test is complete, but this browser could not save the result.");
+  }
+
+  showReview(result);
+  history.pushState({ screen: "review" }, "", "#review");
+}
+
+function showReview(result) {
+  showView("review");
+  clearMathTypesetting(reviewView);
+  document.getElementById("review-title").textContent = activeTopic.title;
+  document.getElementById("score").textContent =
+    `Score: ${result.marks} / ${result.totalMarks} marks (${result.percentage.toFixed(1)}%) · ${result.correct} correct · ${result.incorrect} wrong · ${result.unanswered} unanswered`;
+  const status = document.getElementById("pass-status");
+  status.textContent = result.passed
+    ? "Passed — great work!"
+    : "Needs more efforts — keep practising.";
+  status.className = result.passed
+    ? "sticky top-20 z-10 mt-4 inline-block rounded-xl bg-green-900 px-4 py-3 font-extrabold text-green-200 shadow-lg"
+    : "sticky top-20 z-10 mt-4 inline-block rounded-xl bg-amber-900 px-4 py-3 font-extrabold text-amber-200 shadow-lg";
+
+  const stats = document.getElementById("result-stats");
+  stats.replaceChildren();
+  [
+    ["Attempted", result.correct + result.incorrect],
+    ["Not attempted", result.unanswered],
+    ["Correct", result.correct],
+    ["Incorrect", result.incorrect]
+  ].forEach(([label, value]) => {
+    const item = document.createElement("div");
+    item.className = "rounded-xl border border-gray-200 bg-gray-50 p-4 text-center";
+    const number = document.createElement("strong");
+    number.className = "block text-2xl";
+    number.textContent = String(value);
+    const caption = document.createElement("span");
+    caption.className = "text-xs text-gray-500";
+    caption.textContent = label;
+    item.append(number, caption);
+    stats.appendChild(item);
+  });
+
+  const keyStatus = document.getElementById("answer-key-status");
+  keyStatus.textContent = (result.submissionReason ? `${result.submissionReason} ` : "") + (result.answerReviewUnlocked
+    ? "Answer key and explanations are shown below because you scored over 50% and spent at least 25 seconds on every question."
+    : "Answer key and explanations are hidden. To unlock them, score over 50% and spend at least 25 seconds on every question, including unanswered questions.");
+  document.getElementById("host-unlock-review").classList.toggle("hidden", Boolean(result.answerReviewUnlocked));
+
+  const container = document.getElementById("review-questions");
+  container.replaceChildren();
+
+  activeTopic.questions.forEach((question, index) => {
+    const card = document.createElement("article");
+    card.className = "rounded-xl border border-gray-200 bg-gray-50 p-5";
+
+    const heading = document.createElement("h3");
+    heading.className = "math-content font-bold";
+    heading.textContent = `${index + 1}. ${question.text}`;
+
+    const selected = document.createElement("p");
+    selected.className = "math-content mt-3";
+    selected.textContent = answers[index] === null
+      ? "Your answer: Not answered"
+      : `Your answer: ${question.choices[answers[index]]}`;
+
+    card.append(heading, selected);
+    if (result.answerReviewUnlocked) {
+      const awarded = document.createElement("p");
+      awarded.className = "mt-2 text-sm font-semibold";
+      awarded.textContent = answers[index] === null
+        ? "Marks for this question: 0 (unanswered)"
+        : answers[index] === question.answer
+          ? `Marks for this question: +${MARKS_PER_CORRECT}`
+          : `Marks for this question: −${WRONG_MARKS}`;
+
+      const correctAnswer = document.createElement("p");
+      correctAnswer.className = "math-content mt-2 text-green-400";
+      correctAnswer.textContent = `Correct answer: ${question.choices[question.answer]}`;
+
+      const explanation = document.createElement("p");
+      explanation.className = "math-content mt-3 text-sm text-gray-500";
+      explanation.textContent = `Explanation: ${question.explanation}`;
+      card.append(correctAnswer, awarded, explanation);
+    } else {
+      const locked = document.createElement("p");
+      locked.className = "mt-3 text-sm text-gray-500";
+      locked.textContent = "Correct answer and explanation are hidden until an answer-review condition is met.";
+      card.appendChild(locked);
+    }
+    container.appendChild(card);
+  });
+
+  typesetMath(container);
+
+  renderResults();
+}
+
+function returnHome() {
+  clearInterval(timerId);
+  clearInterval(totalTimerId);
+  activeTopic = null;
+  answers = [];
+  document.getElementById("timer-box").classList.add("hidden");
+  resetSubjectSelection();
+  showView("home");
+  renderResults();
+  history.pushState({ screen: "home" }, "", "#home");
+}
+
+function goBack() {
+  if (!activeTopic || submitted) return;
+
+  if (currentQuestion > 0) {
+    goPrevious();
+    return;
+  }
+
+  if (confirm("Leave this test? Your current answers will be lost.")) {
+    clearInterval(timerId);
+    clearInterval(totalTimerId);
+    totalTimerId = null;
+    activeTopic = null;
+    answers = [];
+    document.getElementById("timer-box").classList.add("hidden");
+    resetSubjectSelection();
+    showView("home");
+    renderResults();
+    history.pushState({ screen: "home" }, "", "#home");
+  }
+}
+
+// Auto-submit when the page becomes hidden (tab switch, app switch, or minimize).
+// Browsers cannot reliably distinguish cheating from an ordinary interruption.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && activeTopic && !submitted) {
+    submitTest(true, "The quiz was submitted automatically because this page was left or hidden.");
+  }
+});
+window.addEventListener("blur", () => {
+  // Some browsers do not report hidden immediately when focus moves to another app.
+  setTimeout(() => {
+    if (!document.hasFocus() && activeTopic && !submitted) {
+      submitTest(true, "The quiz was submitted automatically because the test page lost focus.");
+    }
+  }, 150);
+});
+
+window.addEventListener("popstate", () => {
+  if (activeTopic && !submitted) {
+    // Keep the browser/system Back action inside the active test.
+    history.pushState({ screen: "test" }, "", "#test");
+    goBack();
+  } else if (currentSubject) {
+    resetSubjectSelection();
+    history.replaceState({ screen: "home" }, "", "#home");
+  } else {
+    showView("home");
+    renderResults();
+  }
+});
+
+document.getElementById("cancel-start").addEventListener("click", () => {
+  selectedTopic = null;
+  startDialog.close();
+});
+document.getElementById("student-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("student-name-input");
+  const name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  setStudentProfile(name);
+  document.getElementById("student-dialog").close();
+});
+document.getElementById("student-dialog").addEventListener("cancel", event => {
+  // The first-time ID setup is required; don't let Escape skip it.
+  event.preventDefault();
+});
+document.getElementById("back-subjects").addEventListener("click", () => {
+  if (currentSubject) history.back();
+  else resetSubjectSelection();
+});
+
+document.getElementById("home-start-quiz").addEventListener("click", () => {
+  if (currentSubject !== "physics") openSubject("physics");
+  document.getElementById("topic-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("start-test").addEventListener("click", startTest);
+document.getElementById("previous").addEventListener("click", goPrevious);
+document.getElementById("next").addEventListener("click", goNext);
+document.getElementById("submit").addEventListener("click", () => submitTest(false));
+document.getElementById("back-home").addEventListener("click", goBack);
+document.getElementById("return-home").addEventListener("click", returnHome);
+document.getElementById("host-unlock-review").addEventListener("click", () => {
+  const input = document.getElementById("host-answer-pin");
+  input.value = "";
+  document.getElementById("host-pin-error").classList.add("hidden");
+  pendingHostTopic = null;
+  document.getElementById("host-pin-dialog").showModal();
+  requestAnimationFrame(() => input.focus());
+});
+
+document.getElementById("clear-results").addEventListener("click", () => {
+  const dialog = document.getElementById("delete-history-dialog");
+  document.getElementById("host-password").value = "";
+  document.getElementById("password-error").classList.add("hidden");
+  dialog.showModal();
+  requestAnimationFrame(() => document.getElementById("host-password").focus());
+});
+
+document.getElementById("host-pin-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const pin = document.getElementById("host-answer-pin");
+  if (pin.value !== HOST_ANSWER_PIN) {
+    document.getElementById("host-pin-error").classList.remove("hidden");
+    pin.select();
+    return;
+  }
+
+  const topic = pendingHostTopic;
+  pendingHostTopic = null;
+  document.getElementById("host-pin-dialog").close();
+  if (topic) renderHostAnswerKey(topic);
+  else if (activeTopic && submitted) {
+    const review = readResults().slice().reverse().find(result =>
+      result.topicId === activeTopic.id && result.studentId === studentId
+    );
+    if (review) {
+      review.answerReviewUnlocked = true;
+      try {
+        const all = readResults();
+        const index = all.findLastIndex ? all.findLastIndex(item => item.date === review.date && item.topicId === review.topicId) : -1;
+        if (index >= 0) { all[index].answerReviewUnlocked = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); }
+      } catch { /* The current review can still be unlocked for this page session. */ }
+      showReview({ ...review, answerReviewUnlocked: true });
+    }
+  }
+});
+
+document.getElementById("cancel-host-pin").addEventListener("click", () => {
+  pendingHostTopic = null;
+  document.getElementById("host-pin-dialog").close();
+});
+
+document.getElementById("close-host-answer").addEventListener("click", () => {
+  document.getElementById("host-answer-dialog").close();
+});
+
+document.getElementById("cancel-delete-history").addEventListener("click", () => {
+  document.getElementById("delete-history-dialog").close();
+});
+
+document.getElementById("delete-history-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.getElementById("host-password");
+  if (input.value !== HOST_DELETE_PASSWORD) {
+    document.getElementById("password-error").classList.remove("hidden");
+    input.select();
+    return;
+  }
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    renderResults();
+    document.getElementById("delete-history-dialog").close();
+  } catch {
+    document.getElementById("password-error").textContent =
+      "Saved results could not be cleared in this browser.";
+    document.getElementById("password-error").classList.remove("hidden");
+  }
+});
+
+initializeStudent();
+renderSubjects();
+renderResults();
+</script>
+</body>
+</html>
